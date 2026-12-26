@@ -1,7 +1,12 @@
+
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const API = 'http://127.0.0.1:8000'
+const API = (
+  import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+).replace(/\/+$/, '')
+
+const WS_API = API.replace(/^http/, 'ws')
 
 function App() {
   const [matches, setMatches] = useState([])
@@ -102,7 +107,6 @@ function App() {
 
       if (response.ok) {
         const data = await response.json()
-        // API returns newest ball first.
         setBalls(Array.isArray(data) ? data : [])
       }
     } catch (err) {
@@ -117,7 +121,7 @@ function App() {
     if (!selectedMatch) return
 
     const socket = new WebSocket(
-      `ws://127.0.0.1:8000/ws/matches/${selectedMatch.id}`
+      `${WS_API}/ws/matches/${selectedMatch.id}`
     )
 
     socket.onopen = () => setConnected(true)
