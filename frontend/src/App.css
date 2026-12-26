@@ -1,0 +1,158 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.header {
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 24px 15px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.header p {
+  color: #cbd5e1;
+  margin: 8px 0;
+}
+
+.online {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+.offline {
+  color: #f87171;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.match-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.match-button {
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #0f172a;
+  transition: 0.2s;
+}
+
+.match-button:hover {
+  background: #dbeafe;
+  border-color: #2563eb;
+}
+
+.match-button span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #16a34a;
+}
+
+.score-card {
+  background: linear-gradient(135deg, #0f172a, #1e40af);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px #00000020;
+}
+
+.score-card h1 {
+  font-size: 48px;
+  margin: 12px 0;
+}
+
+.score-card h2 {
+  margin: 0;
+}
+
+.score-card p {
+  margin: 8px 0;
+}
+
+.ball-section {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.ball-card {
+  background: #f8fafc;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+
+.ball-card strong {
+  color: #1d4ed8;
+}
+
+.ball-card p {
+  margin: 6px 0;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 12px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .match-list {
+    flex-direction: column;
+  }
+
+  .match-button {
+    width: 100%;
+  }
+
+  .score-card {
+    padding: 18px;
+  }
+
+  .score-card h1 {
+    font-size: 36px;
+  }
+
+  .ball-section {
+    padding: 12px;
+  }
+}
