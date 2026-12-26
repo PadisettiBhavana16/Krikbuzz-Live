@@ -100,5 +100,21 @@ def init_db():
         )
     """)
 
+    
+        # Create demo matches only if the table is empty
+    count = conn.execute(
+        "SELECT COUNT(*) FROM matches"
+    ).fetchone()[0]
+
+    if count == 0:
+        conn.executemany("""
+            INSERT INTO matches (team_a, team_b, venue, status)
+            VALUES (?, ?, ?, ?)
+        """, [
+            ("India", "Australia", "Mumbai", "live"),
+            ("CSK", "MI", "Chennai", "upcoming"),
+            ("RCB", "KKR", "Bengaluru", "upcoming")
+        ])
+
     conn.commit()
     conn.close()
